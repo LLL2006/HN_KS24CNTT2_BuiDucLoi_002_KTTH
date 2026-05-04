@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: bs-head('Danh sách Thiết bị')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container">
+    <h2 class="mb-3">Danh sách thiết bị</h2>
+    <a class="btn btn-primary btn-sm mb-3" th:href="@{/devices/add}">+ Thêm thiết bị</a>
+
+    <form class="form-inline bg-light p-3 rounded mb-4 shadow-sm" th:action="@{/devices}" method="get">
+        <input class="form-control form-control-sm mr-2 mb-2 mb-sm-0" type="text" name="name"
+               placeholder="Tên thiết bị..." th:value="${searchName}"/>
+
+        <select class="form-control form-control-sm mr-2 mb-2 mb-sm-0" name="brandId">
+            <option value="">Tất cả thương hiệu</option>
+            <option th:each="b : ${brands}" th:value="${b.id}" th:text="${b.name}"
+                    th:selected="${searchBrandId != null && searchBrandId == b.id}"></option>
+        </select>
+
+        <button class="btn btn-info btn-sm px-3" type="submit">Tìm kiếm</button>
+    </form>
+
+    <div class="table-responsive bg-white">
+        <table class="table table-sm table-bordered table-striped">
+            <thead class="thead-dark">
+            <tr>
+                <th>Ảnh</th>
+                <th>Tên thiết bị</th>
+                <th>Mã</th>
+                <th>Giá</th>
+                <th>Ngày SX</th>
+                <th>Thương hiệu</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="d : ${devices}">
+                <td class="text-center">
+                    <img th:if="${d.productImage != null && !#strings.isEmpty(d.productImage)}"
+                         th:src="${#strings.startsWith(d.productImage, 'http')} ? ${d.productImage} : @{${d.productImage}}"
+                         class="img-thumbnail" style="height:60px; width:60px; object-fit:cover" alt="Device image"/>
+
+                    <span th:unless="${d.productImage != null && !#strings.isEmpty(d.productImage)}"
+                          class="text-muted small">No image</span>
+                </td>
+                <td th:text="${d.deviceName}" class="font-weight-bold"></td>
+                <td th:text="${d.modelCode}"></td>
+                <td th:text="${#numbers.formatDecimal(d.price, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                <td th:text="${d.manufactureDate}"></td>
+                <td>
+                    <span class="badge badge-light border"
+                          th:text="${d.brand != null} ? ${d.brand.name} : 'Chưa có thương hiệu'"></span>
+                </td>
+                <td>
+                    <span th:class="${d.isAvailable} ? 'badge badge-success' : 'badge badge-secondary'"
+                          th:text="${d.isAvailable} ? 'Còn hàng' : 'Hết hàng'"></span>
+                </td>
+                <td>
+                    <a class="btn btn-warning btn-sm" th:href="@{/devices/edit/{id}(id=${d.id})}">Sửa</a>
+                    <a class="btn btn-danger btn-sm" th:href="@{/devices/delete/{id}(id=${d.id})}"
+                       onclick="return confirm('Xóa thiết bị này?');">Xóa</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <nav th:if="${totalPages > 0}" class="mt-3">
+        <ul class="pagination pagination-sm justify-content-center">
+            <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                <a class="page-link" th:href="@{/devices(page=${currentPage - 1}, name=${searchName}, brandId=${searchBrandId})}">Trước</a>
+            </li>
+
+            <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                th:classappend="${i == currentPage} ? 'active'">
+                <a class="page-link" th:text="${i + 1}"
+                   th:href="@{/devices(page=${i}, name=${searchName}, brandId=${searchBrandId})}"></a>
+            </li>
+
+            <li class="page-item" th:classappend="${currentPage + 1 == totalPages} ? 'disabled'">
+                <a class="page-link" th:href="@{/devices(page=${currentPage + 1}, name=${searchName}, brandId=${searchBrandId})}">Sau</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="bs-head (title)">
+    <title th:text="${title}">Hệ thống quản lý</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        .text-error { color: #dc3545; font-size: .875rem; margin-top: .25rem; }
+        body { background-color: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+<nav th:fragment="navbar" class="navbar navbar-expand navbar-dark bg-dark mb-4">
+    <div class="container">
+        <div class="navbar-nav">
+            <a class="nav-item nav-link" th:href="@{/devices}">Thiết bị</a>
+            <a class="nav-item nav-link" th:href="@{/brands}">Thương hiệu</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Script dùng chung đặt cuối body -->
+<div th:fragment="scripts">
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</div>
+
+</body>
+</html>

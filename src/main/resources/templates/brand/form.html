@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: bs-head(${brand.id != null} ? 'Sửa thương hiệu' : 'Thêm thương hiệu')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+
+<div class="container">
+    <div class="card shadow-sm mx-auto" style="max-width: 600px;">
+        <div class="card-header bg-white">
+            <h4 class="mb-0" th:text="${brand.id != null} ? 'Cập nhật Thương hiệu' : 'Thêm Thương hiệu mới'">Form</h4>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/brands/save}" th:object="${brand}" method="post">
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="form-group">
+                    <label for="name" class="font-weight-bold">Tên thương hiệu <span class="text-danger">*</span></label>
+                    <input class="form-control" id="name" type="text" th:field="*{name}" placeholder="Nhập tên từ 3-100 ký tự"/>
+                    <div class="text-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description" class="font-weight-bold">Mô tả</label>
+                    <textarea class="form-control" id="description" rows="4" th:field="*{description}" placeholder="Nhập mô tả chi tiết..."></textarea>
+                    <div class="text-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+                </div>
+
+                <div class="mt-4">
+                    <button class="btn btn-success" type="submit">Lưu lại</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/brands}">Hủy bỏ</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

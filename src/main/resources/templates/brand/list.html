@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: bs-head('Danh sách Thương hiệu')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Danh sách thương hiệu</h2>
+        <a class="btn btn-primary btn-sm" th:href="@{/brands/add}">+ Thêm thương hiệu</a>
+    </div>
+
+    <div class="table-responsive bg-white shadow-sm">
+        <table class="table table-sm table-bordered table-striped mb-0">
+            <thead class="thead-light">
+            <tr>
+                <th width="10%">ID</th>
+                <th width="30%">Tên</th>
+                <th>Mô tả</th>
+                <th width="20%">Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="b : ${brands}">
+                <td th:text="${b.id}"></td>
+                <td th:text="${b.name}" class="font-weight-bold"></td>
+                <td th:text="${b.description}"></td>
+                <td>
+                    <a class="btn btn-info btn-sm" th:href="@{/brands/edit/{id}(id=${b.id})}">Sửa</a>
+                    <a class="btn btn-danger btn-sm"
+                       th:href="@{/brands/delete/{id}(id=${b.id})}"
+                       onclick="return confirm('Xóa thương hiệu này? Các thiết bị sẽ chuyển về trạng thái Chưa có thương hiệu.');">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

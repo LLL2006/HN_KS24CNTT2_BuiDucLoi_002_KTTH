@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: bs-head(${device.id != null} ? 'Sửa thiết bị' : 'Thêm thiết bị')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mb-5">
+    <div class="card shadow-sm mx-auto" style="max-width:700px">
+        <div class="card-header bg-white">
+            <h4 class="mb-0 text-primary" th:text="${device.id != null} ? 'Cập nhật thiết bị' : 'Thêm thiết bị mới'">Form</h4>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/devices/save}" th:object="${device}" method="post" enctype="multipart/form-data">
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="row">
+                    <div class="form-group col-md-8">
+                        <label class="font-weight-bold">Tên thiết bị</label>
+                        <input class="form-control" type="text" th:field="*{deviceName}"/>
+                        <div class="text-error" th:if="${#fields.hasErrors('deviceName')}" th:errors="*{deviceName}"></div>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="font-weight-bold">Mã model</label>
+                        <input class="form-control" type="text" th:field="*{modelCode}"/>
+                        <div class="text-error" th:if="${#fields.hasErrors('modelCode')}" th:errors="*{modelCode}"></div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-md-6">
+                        <label class="font-weight-bold">Giá bán</label>
+                        <input class="form-control" type="number" step="0.01" th:field="*{price}"/>
+                        <div class="text-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label class="font-weight-bold">Ngày sản xuất</label>
+                        <input class="form-control" type="date" th:field="*{manufactureDate}"/>
+
+                        <div class="text-error" th:if="${#fields.hasErrors('manufactureDate')}"
+                             th:errors="*{manufactureDate}"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Thương hiệu</label>
+                    <select class="form-control" name="brandId">
+                        <option value="">— Chưa chọn —</option>
+                        <option th:each="b : ${brands}"
+                                th:value="${b.id}"
+                                th:text="${b.name}"
+                                th:selected="${device.brand != null && device.brand.id == b.id}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group form-check">
+                    <input class="form-check-input" id="isAvailable" type="checkbox" th:field="*{isAvailable}"/>
+                    <label class="form-check-label" for="isAvailable">Thiết bị đang có sẵn tại cửa hàng</label>
+                </div>
+
+                <div class="form-group border-top pt-3">
+                    <label class="font-weight-bold">Ảnh sản phẩm</label>
+                    <input class="form-control-file" type="file" name="imageFile" accept="image/*"/>
+
+                    <div class="mt-3 text-center" th:if="${device.productImage}">
+                        <p class="small text-muted">Ảnh hiện tại:</p>
+                        <img class="img-thumbnail" th:src="${device.productImage}" alt="" style="max-height:150px"/>
+                        <input type="hidden" th:field="*{productImage}"/>
+                    </div>
+                </div>
+
+                <hr>
+                <div class="d-flex justify-content-between">
+                    <a class="btn btn-link text-secondary" th:href="@{/devices}">Quay lại</a>
+                    <button class="btn btn-primary px-5" type="submit">Lưu thiết bị</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>
